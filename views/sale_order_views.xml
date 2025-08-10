@@ -1,0 +1,53 @@
+<odoo>
+    <record id="view_order_form_inherit_approval_clean" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.approval.clean</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header" position="inside">
+                <button name="action_request_approval" string="Request Approval" type="object"
+                        groups="sale_order_basic.group_sales_person"
+                        invisible="approval_state != 'draft' "/>
+
+                <button name="action_approve" string="Approve" type="object"
+                invisible="approval_state != 'pending' and approval_state != 'draft'"/>
+
+                <button name="action_reject" string="Reject" type="object"
+                        groups="sale_order_basic.group_sales_manager"
+                        invisible="approval_state != 'pending'"/>
+            </xpath>
+
+        <notebook position="inside">
+            <page string="Extra Info">
+
+                    <group>
+                        <field name="priority"/>
+                        <field name="delivery_date" />
+                    </group>
+                    <group>
+                        <field name="margin" />
+                        <field name="approval_state"/>
+                    </group>
+            </page>
+
+        </notebook>
+
+
+        </field>
+    </record>
+
+    <record id="view_order_list_inherit_approval_color" model="ir.ui.view">
+        <field name="name">sale.order.list.inherit.approval.color</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="approval_state" widget="statusbar" statusbar_visible="draft,pending,approved,rejected"/>
+                <field name="priority"/>
+                <field name="delivery_date"/>
+                <field name="margin"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
