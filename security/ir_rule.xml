@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    
+
+  <record id="rule_sale_order_own_only" model="ir.rule">
+    <field name="name">Sales User: Own Sale Orders Only</field>
+    <field name="model_id" ref="sale.model_sale_order"/>
+    <field name="domain_force">[('user_id', '=', user.id)]</field>
+    <field name="groups" eval="[(4, ref('sale_order_basic.group_sales_user'))]"/>
+  </record>
+
 </odoo>
