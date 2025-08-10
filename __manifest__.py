@@ -14,7 +14,7 @@
     'depends': ['sale', 'sale_management'],
     'data': [
          'security/groups.xml',
-        # 'security/ir_rule.xml',
+         'security/ir_rule.xml',
          'security/ir.model.access.csv',
          'views/sale_order_views.xml',
     ],
